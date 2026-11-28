@@ -86,11 +86,11 @@ homeContentHtml =
                         </a>
                     </h3>
                            <p class="text-base-content/70 mb-4">
-                               Parallel agent tabs don't scale. Why I think the next step is narrow agents that run on their own and come to you for approval.
+                               Moving past a blurry, non-deterministic line of Level 2 LLM lane assist and Level 3 agent driving.
                            </p>
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                            <span class="text-sm text-base-content/50">November 26, 2026</span>
+                            <span class="text-sm text-base-content/50">November 28, 2026</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
                             <span class="text-sm text-base-content/50">5 min read</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
