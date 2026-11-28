@@ -16,7 +16,7 @@ agentsContentHtml =
     <!-- Post Header -->
     <div class="mb-8">
         <div class="flex items-center space-x-2 text-sm text-base-content/60 mb-4">
-            <span>November 26, 2026</span>
+            <span>November 28, 2026</span>
             <span>•</span>
             <span>5 min read</span>
             <span>•</span>

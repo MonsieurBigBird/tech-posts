@@ -89,7 +89,7 @@ blogContentHtml =
                            </p>
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                            <span class="text-sm text-base-content/50">November 26, 2026</span>
+                            <span class="text-sm text-base-content/50">November 28, 2026</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
                             <span class="text-sm text-base-content/50">5 min read</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
