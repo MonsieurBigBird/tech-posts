@@ -81,6 +81,29 @@ homeContentHtml =
             <div class="space-y-6">
                 <div class="border-l-4 border-primary pl-6 py-4 hover:bg-base-200 transition-colors rounded-r-lg">
                     <h3 class="text-xl font-semibold mb-2">
+                        <a href="/blog/so-what-is-a-batch-scheduler-anyway" class="text-primary hover:text-primary-focus transition-colors">
+                            So, What Is a Batch Scheduler Anyway?
+                        </a>
+                    </h3>
+                           <p class="text-base-content/70 mb-4">
+                               Batch schedulers are the right tool for some workloads, but the wrong default for the interactive dev loop.
+                           </p>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <span class="text-sm text-base-content/50">November 30, 2026</span>
+                            <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
+                            <span class="text-sm text-base-content/50">14 min read</span>
+                            <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
+                            <span class="text-sm text-base-content/50">by Matt Boisvert</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="badge badge-primary badge-sm">EDA</span>
+                            <span class="badge badge-accent badge-sm">infrastructure</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-l-4 border-primary pl-6 py-4 hover:bg-base-200 transition-colors rounded-r-lg">
+                    <h3 class="text-xl font-semibold mb-2">
                         <a href="/blog/agents-that-come-to-you" class="text-primary hover:text-primary-focus transition-colors">
                             Agents That Come to You
                         </a>

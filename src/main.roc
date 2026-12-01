@@ -25,6 +25,7 @@ import Posts.ProprietaryEdaSoftware
 import Posts.WhenSimplePipelinesBreakDown
 import Posts.SoWhatIsABuildSystemForAnyway
 import Posts.AgentsThatComeToYou
+import Posts.Batch
 import Api
 import NotFound
 import Files
@@ -155,6 +156,18 @@ respond! = |req, _|
                     body: Str.to_utf8(Posts.ProprietaryEdaSoftware.blogPostPageHtml!("proprietary-eda-software-is-dead-long-live-proprietary-eda-software")),
                 },
             )
+        "/blog/so-what-is-a-batch-scheduler-anyway" ->
+            Ok(
+                {
+                    status: 200,
+                    headers: [
+                        {name: "Content-Type", value: "text/html; charset=utf-8"},
+                        {name: "Cache-Control", value: "public, max-age=7200, s-maxage=86400"},
+                        {name: "ETag", value: "\"post-so-what-is-a-batch-scheduler-anyway-v1\""}
+                    ],
+                    body: Str.to_utf8(Posts.Batch.blogPostPageHtml!("so-what-is-a-batch-scheduler-anyway")),
+                },
+            )
         "/static/css/output.css" -> Files.serveCssFile!({})
         "/static/css/icons.css" -> Files.serveIconsCssFile!({})
         "/static/images/beach.jpg" -> Files.serveImageFile!("static/images/beach.jpg", "image/jpeg")
@@ -173,6 +186,7 @@ respond! = |req, _|
         "/static/images/angry_devs.png" -> Files.serveImageFile!("static/images/angry_devs.png", "image/png")
         "/static/images/hellomake.png" -> Files.serveImageFile!("static/images/hellomake.png", "image/png")
         "/static/images/polyglot_problem.png" -> Files.serveImageFile!("static/images/polyglot_problem.png", "image/png")
+        "/static/images/lsf_xlsadmin.png" -> Files.serveImageFile!("static/images/lsf_xlsadmin.png", "image/png")
         "/static/images/buildbarn_architecture.png" -> Files.serveImageFile!("static/images/buildbarn_architecture.png", "image/png")
         "/static/images/agent_windows.png" -> Files.serveImageFile!("static/images/agent_windows.png", "image/png")
         "/static/images/agent_flow.png" -> Files.serveImageFile!("static/images/agent_flow.png", "image/png")
