@@ -25,7 +25,7 @@ import Posts.ProprietaryEdaSoftware
 import Posts.WhenSimplePipelinesBreakDown
 import Posts.SoWhatIsABuildSystemForAnyway
 import Posts.AgentsThatComeToYou
-import Posts.Batch
+import Posts.SoWhatIsABatchSchedulerAnyway
 import Api
 import NotFound
 import Files
@@ -165,7 +165,7 @@ respond! = |req, _|
                         {name: "Cache-Control", value: "public, max-age=7200, s-maxage=86400"},
                         {name: "ETag", value: "\"post-so-what-is-a-batch-scheduler-anyway-v1\""}
                     ],
-                    body: Str.to_utf8(Posts.Batch.blogPostPageHtml!("so-what-is-a-batch-scheduler-anyway")),
+                    body: Str.to_utf8(Posts.SoWhatIsABatchSchedulerAnyway.blogPostPageHtml!("so-what-is-a-batch-scheduler-anyway")),
                 },
             )
         "/static/css/output.css" -> Files.serveCssFile!({})
