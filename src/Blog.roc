@@ -91,7 +91,7 @@ blogContentHtml =
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                             <span class="text-sm text-base-content/50">November 30, 2026</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
-                            <span class="text-sm text-base-content/50">14 min read</span>
+                            <span class="text-sm text-base-content/50">13 min read</span>
                             <span class="text-sm text-base-content/50 hidden sm:inline">•</span>
                             <span class="text-sm text-base-content/50">by Matt Boisvert</span>
                         </div>

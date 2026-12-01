@@ -18,7 +18,7 @@ batchContentHtml =
         <div class="flex items-center space-x-2 text-sm text-base-content/60 mb-4">
             <span>November 30, 2026</span>
             <span>•</span>
-            <span>14 min read</span>
+            <span>13 min read</span>
             <span>•</span>
             <span>by Matt Boisvert</span>
             <span>•</span>
@@ -45,15 +45,15 @@ batchContentHtml =
 
         <br>
         <p>
-            If you've worked in HPC, ML model training, or chip design, you know the routine: write a job, submit it to a batch scheduler like
+            If you've worked in HPC, ML model training, or chip design, you are very familiar with this flow: write a job, submit it to a batch scheduler like
             <a href="https://slurm.schedmd.com/documentation.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Slurm</a> or
             IBM's
             <a href="https://www.ibm.com/docs/en/spectrum-lsf/10.1.0?topic=overview-lsf-introduction" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">LSF</a>,
-            and wait your turn. For a six-hour regression, that is exactly right. As the default for everything, it is a strange paradigm.
+            and wait your turn. For a six-hour regression, this makes sense. As a default compute mechanism, it is a strange paradigm.
         </p>
         <br>
         <p>
-            This post is about where that line falls: what batch schedulers are built for, what other systems do differently, and why the interactive
+            This post is about what batch schedulers are built for, what they are not great at, and why the interactive
             dev loop (increasingly with agents in it) wants something else, ideally without giving up the scheduler underneath.
         </p>
 
@@ -122,7 +122,7 @@ batchContentHtml =
         </div>
 
         <p>
-            Now change the work. Suppose one job needs 3 <a href="https://en.wikipedia.org/wiki/Design_flow_(EDA)" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">EDA tool</a> <a href="https://newsletter.semianalysis.com/p/eda-market-primer" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">licenses</a> and a lot of memory, another needs 10 GPUs, another runs for six hours, and several
+            Suppose one job needs 3 <a href="https://en.wikipedia.org/wiki/Design_flow_(EDA)" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">EDA tool</a> <a href="https://newsletter.semianalysis.com/p/eda-market-primer" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">licenses</a> and a lot of memory, another needs 10 GPUs, another runs for six hours, and several
             teams are competing for the same machines. Handing the next item to whichever worker is free no longer works: it might not have the memory,
             or the licenses might not be available. (An EDA license is a token that a tool checks out from a license server when it starts and returns when it finishes. They are expensive, so companies buy a limited number of them.)
         </p>
@@ -144,8 +144,7 @@ batchContentHtml =
         <p>
             Your <a href="https://en.wikipedia.org/wiki/Scheduling_(computing)" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">operating system</a> solves a similar version of this on a single machine. It has more runnable threads than CPU cores, and it doesn't give each
             kind of thread its own queue and hope for the best. Its scheduler decides which thread runs on which core, for how long, and what gets
-            bumped when something more important shows up, balancing throughput, fairness, and responsiveness. Distributed work needs the same kind of
-            decision-maker, and this is more or less how I think of a scheduler: it decides which job goes on which machine, in what order, and what happens when
+            bumped when something more important shows up, balancing throughput, fairness, and responsiveness. Distributed work needs the same kind of decision-maker. That, more or less, is how I think of a scheduler: it decides which job goes on which machine, in what order, and what happens when
             there isn't enough to go around.
         </p>
 
@@ -217,7 +216,7 @@ batchContentHtml =
 <text x="420" y="264" font-size="12" fill="currentColor">polled over a network</text>
 </svg>
             <p class="text-sm text-base-content/60 mt-4 italic text-center">
-                The same problem at two scales: a queue of work, a scheduler, and a set of resources. What changes is the cost of moving work and the quality of the scheduler's view.
+                The same problem at two scales: a queue of work, a scheduler, and a set of resources. What changes is the cost of moving work, preempting it, and coordinating the machines.
             </p>
         </div>
 
@@ -449,12 +448,10 @@ batchContentHtml =
         </p>
         <br>
         <p>
-            The <a href="https://people.eecs.berkeley.edu/~matei/papers/2013/sosp_sparrow.pdf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Sparrow paper</a>
-            from Berkeley makes this point sharply for very short tasks. The authors argue that with 100ms tasks, any scheduling delay beyond tens of
-            milliseconds is intolerable overhead, and that a centralized scheduler cannot make the million-plus decisions per second a large cluster
-            would need. Their answer was to give up many of the sophisticated features of centralized schedulers in exchange for throughput and
-            latency. Sparrow targets tasks much shorter than what batch schedulers deal with, but the tradeoff has the same shape: the richer the scheduling model, the more
-            each job pays in waiting time.
+            The <a href="https://people.eecs.berkeley.edu/~matei/papers/2013/sosp_sparrow.pdf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Sparrow paper</a> from Berkeley makes this point sharply for very short tasks. With 100ms tasks, it argues, any scheduling delay beyond tens
+            of milliseconds is intolerable, and a centralized scheduler can't make the million-plus decisions per second a large cluster needs, so
+            Sparrow gives up many sophisticated scheduling features in exchange for throughput and latency. Its tasks are much shorter than what batch
+            schedulers deal with, but the tradeoff has the same shape: the richer the scheduling model, the more each job pays in waiting time.
         </p>
 
         <br>
@@ -462,8 +459,7 @@ batchContentHtml =
             This isn't unique to batch schedulers. Kubernetes places a pod by filtering out the nodes that can't run it, then ranking the rest and
             picking the best. Ranking every node gets slow in a big cluster, so by default the scheduler
             <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/scheduler-perf-tuning/" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">stops once it has found enough candidates</a>:
-            half the nodes in a 100-node cluster, 10% at 5,000. Newer versions also reuse results for pods with equivalent constraints. Both shortcuts
-            emphasize that the scheduler is trading placement quality for speed, and settling for a good-enough answer.
+            half the nodes in a 100-node cluster, 10% at 5,000. Newer versions also reuse results for pods with equivalent constraints. Both shortcuts trade placement quality for speed, settling for a good-enough answer.
         </p>
         <br>
 
@@ -491,11 +487,71 @@ batchContentHtml =
         <br>
         <p>
             Nearly everything in that loop is a pure function of its inputs (the RTL, the testbench, the tool version, and the flags), which is
-            exactly what the content-addressed caching I described in <a href="/blog/so-what-is-a-build-system-for-anyway" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">So, What is a Build System Anyway?</a> is good at. My former colleague Varun Koyyalagunta wrote up how this played out at Tenstorrent in
+            exactly what content-addressed caching is good at. My former colleague Varun Koyyalagunta wrote up how this played out at Tenstorrent in
             <a href="https://dvcon-proceedings.org/wp-content/uploads/1132-Using-a-modern-software-build-system-to-speed-up-complex-hardware-design.pdf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Using a modern software build system to speed up complex hardware design</a>:
             smoke runs that took over an hour from scratch dropped to about 3 minutes on a full remote cache hit, and a full hit doesn't check out a
             simulation license at all.
         </p>
+
+        <div class="bg-base-200 rounded-lg p-6 my-6">
+<svg viewBox="0 0 640 250" class="w-full h-auto text-base-content" role="img" aria-label="An illustrative action graph for a small Verilog design. Four source files, alu.v, regfile.v, top.v, and tb.sv, are each analyzed by a vlogan action. A vcs action combines the results and produces the simv binary. Three test actions, plus test equals add, load, and branch, each run simv.">
+<defs><marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.6"/></marker></defs>
+<rect x="10" y="18" width="84" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="52.0" y="35.0" font-size="11" text-anchor="middle" fill="currentColor">alu.v</text>
+<line x1="94" y1="31" x2="118" y2="31" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="120" y="18" width="76" height="26" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="158.0" y="35.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">vlogan</text>
+<line x1="196" y1="31" x2="246" y2="83.0" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="10" y="58" width="84" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="52.0" y="75.0" font-size="11" text-anchor="middle" fill="currentColor">regfile.v</text>
+<line x1="94" y1="71" x2="118" y2="71" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="120" y="58" width="76" height="26" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="158.0" y="75.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">vlogan</text>
+<line x1="196" y1="71" x2="246" y2="89.0" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="10" y="98" width="84" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="52.0" y="115.0" font-size="11" text-anchor="middle" fill="currentColor">top.v</text>
+<line x1="94" y1="111" x2="118" y2="111" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="120" y="98" width="76" height="26" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="158.0" y="115.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">vlogan</text>
+<line x1="196" y1="111" x2="246" y2="95.0" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="10" y="138" width="84" height="26" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="52.0" y="155.0" font-size="11" text-anchor="middle" fill="currentColor">tb.sv</text>
+<line x1="94" y1="151" x2="118" y2="151" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="120" y="138" width="76" height="26" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="158.0" y="155.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">vlogan</text>
+<line x1="196" y1="151" x2="246" y2="101.0" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="248" y="70" width="96" height="44" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="296.0" y="96.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">vcs</text>
+<line x1="344" y1="92" x2="378" y2="92" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="380" y="78" width="90" height="28" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="425.0" y="96.0" font-size="11" text-anchor="middle" fill="currentColor">simv</text>
+<line x1="470" y1="92" x2="518" y2="48" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="520" y="34" width="110" height="28" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="575.0" y="52.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">+test=add</text>
+<line x1="470" y1="92" x2="518" y2="92" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="520" y="78" width="110" height="28" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="575.0" y="96.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">+test=load</text>
+<line x1="470" y1="92" x2="518" y2="136" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr9)"/>
+<rect x="520" y="122" width="110" height="28" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="575.0" y="140.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">+test=branch</text>
+<rect x="10" y="222" width="14" height="14" rx="3" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+<text x="30" y="233" font-size="11" fill="currentColor">action</text>
+<rect x="100" y="222" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.55"/>
+<text x="120" y="233" font-size="11" fill="currentColor">file</text>
+</svg>
+<svg viewBox="0 0 640 56" class="w-full h-auto text-base-content" role="img" aria-label="An arrow from the action graph down to the BuildBarn architecture diagram: the actions are handed to a remote execution backend.">
+<defs><marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.6"/></marker></defs>
+<line x1="320" y1="6" x2="320" y2="46" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" marker-end="url(#arr10)"/>
+</svg>
+            <div class="flex justify-center">
+                <img src="/static/images/buildbarn_architecture.png" alt="BuildBarn architecture diagram showing a Bazel client connecting through RPC demultiplexing to a content-addressable storage and action cache, a scheduler, and worker nodes" class="rounded-lg max-w-full h-auto" />
+            </div>
+            <p class="text-sm text-base-content/60 mt-4 italic text-center">
+                Top: an illustrative action graph for a small Verilog design. Each file is analyzed, VCS builds the simv binary, and tests run it. Each action is a pure function of its inputs. Bottom: BuildBarn, one open source backend that runs those actions on workers and caches the results. I describe how it works in
+                <a href="/blog/so-what-is-a-build-system-for-anyway" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">So, What is a Build System Anyway?</a>
+            </p>
+        </div>
+
 
 
         <br>
@@ -560,6 +616,11 @@ batchContentHtml =
             </p>
         </div>
 
+        <p>
+            This only pays off if the flow decomposes this finely. With one monolithic compile, any RTL edit invalidates everything and the cache buys
+            you nothing, which is why things like <a href="https://dvcon-proceedings.org/wp-content/uploads/an-approach-for-faster-compilation-of-complex-verification-environment-the-usb3-0-experience.pdf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">partition compile</a> and <a href="https://blogs.sw.siemens.com/verificationhorizons/2021/05/17/expediting-simulation-turn-around-time-with-incremental-build-flows/" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">per-block elaboration</a> matter.
+        </p>
+
         <br>
         <p>
             Coincidentally enough, build systems also do extremely well when you have a low cardinality of scheduling complexity (the extreme case being that all workloads are
@@ -569,9 +630,8 @@ batchContentHtml =
         </p>
         <br>
         <p>
-            By reframing your complex regression or simulation as a collection of smaller pieces with different performance requirements, you can
-            offer the best of both worlds: a high throughput of slow, expensive jobs, as well as fast interactive jobs that sit in the developer's
-            (or possibly agent's) iterative development loop.
+            Breaking the regression into pieces with different performance requirements gets you both: high throughput for the slow, expensive jobs,
+            and fast turnaround for the interactive ones in the developer's (or possibly agent's) iterative development loop.
         </p>
 
         <div class="bg-base-200 rounded-lg p-6 my-6">
@@ -669,7 +729,7 @@ batchContentHtml =
         <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Doing This Idiomatically in LSF</h2>
 
         <p>
-            Now, it is true that LSF and Slurm support features that allow you to translate these characteristics into scheduler-understood concepts.
+            Now, it is true that LSF and Slurm have features for expressing this kind of structure.
         </p>
         <br>
         <p>
@@ -711,8 +771,7 @@ bsub -J merge_cov -g /regress/$COMMIT -q merge \\
         <br>
         <p>
             But at a certain point, you are essentially building a DAG overlay on top of batch-scheduled jobs, with the consequence that all of your
-            scheduling SLAs are satisfied by someone else's scheduling algorithm. The graph lives in the order of the <code>bsub</code> calls and in job
-            names, not in one declared place. And now you have to deal with the full complexity of batch jobs, random issues included: a host goes down, a license isn't free, a job gets preempted. And nothing knows that <code>build_simv</code> already ran on the same RTL, so skipping the rebuild means writing a hash check and a
+            scheduling SLAs are satisfied by someone else's scheduling algorithm. And now you have to deal with the full complexity of batch jobs, random issues included: a host goes down, a license isn't free, a job gets preempted. And nothing knows that <code>build_simv</code> already ran on the same RTL, so skipping the rebuild means writing a hash check and a
             cache directory into the wrapper script, which is a small build system written in bash.
         </p>
         <br>
@@ -721,38 +780,6 @@ bsub -J merge_cov -g /regress/$COMMIT -q merge \\
             all aimed at the latency-sensitive case, and they do help. But they still run through the same scheduler, so they are part of the tradeoff
             above, not an escape from it. <a href="https://www.ibm.com/support/knowledgecenter/SSWRJV_10.1.0/lsf_admin/job_arrays_lsf.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Arrays</a> and <a href="https://www.ibm.com/support/knowledgecenter/SSWRJV_10.1.0/lsf_command_ref/bgadd.1.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">job groups</a> reduce per-job overhead and let you cap load, which is a real improvement, but they only make it cheaper to run
             many similar jobs. They can't tell you which of those jobs you didn't need to run (build/test caching).
-        </p>
-
-        <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Where This Gets Harder</h2>
-
-        <p>
-            Here are a few caveats in reasoning with these core dev loop flows as build steps.
-        </p>
-        <br>
-        <p>
-            <strong>Cache hits depend on how finely the flow decomposes.</strong> Determinism alone isn't enough. If the simulation model comes out of
-            one monolithic compile, any RTL edit invalidates all of it and the cache buys you nothing. The benefit depends on things like <a href="https://dvcon-proceedings.org/wp-content/uploads/an-approach-for-faster-compilation-of-complex-verification-environment-the-usb3-0-experience.pdf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">partition compile</a> and <a href="https://blogs.sw.siemens.com/verificationhorizons/2021/05/17/expediting-simulation-turn-around-time-with-incremental-build-flows/" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">per-block elaboration</a>, which split the flow into actions that can be keyed independently. The tools' own incremental caches
-            complicate this further, because they carry state that doesn't fit a hermetic model. I wrote about that in
-            <a href="/blog/so-what-is-a-build-system-for-anyway" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">an earlier post</a>.
-        </p>
-        <br>
-        <p>
-            <strong>The miss path is what the developer waits on.</strong> The simulations of the RTL you just changed still have to run. The cache
-            makes everything else fast, so what's left is a burst of short, uncached actions, which is exactly where dispatch latency matters most.
-        </p>
-        <br>
-        <p>
-            <strong>Hermeticity has to be established, not assumed.</strong> A cache is only as trustworthy as the claim that identical inputs give
-            identical outputs. Absolute paths, timestamps, and license-checkout side effects in EDA tools all threaten that claim, and running actions in
-            a sandbox is how you find out where they are.
-        </p>
-        <br>
-        <p>
-            <strong>License accounting has to live somewhere.</strong> In LSF, the <a href="https://www.ibm.com/docs/en/SSWRJV_10.1.0/lsf_command_ref/lim.8.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">LIM</a> (load information manager) and its external-resource scripts (<a href="https://www.ibm.com/support/knowledgecenter/SSWRJV_10.1.0/best_practices/floating_software_licenses.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">ELIM</a>) are how the scheduler knows which license seats are free, including seats held by things it didn't dispatch. A remote execution
-            backend has no equivalent, only worker pools. So if build system workers start checking out licenses, someone has to reconcile the two
-            views. One option is to effectively rip the LIM out of LSF, so the build system's scheduler can consult the same live license state before
-            it dispatches an action. The other is to keep LSF as the authority and find a way to tell its LIM when the build system is using seats, for
-            example by running the workers as LSF jobs that declare their license needs, or by reporting their usage through an ELIM.
         </p>
 
         <h2 class="text-2xl font-bold text-primary mt-8 mb-4">A Hybrid Approach</h2>
@@ -782,7 +809,7 @@ bsub -J merge_cov -g /regress/$COMMIT -q merge \\
         </div>
 
         <p>
-            None of them is free, and I don't think there is one answer. I'm curious how each plays out for hardware flows.
+            As always, there is no free lunch. A big example of a challenge that arises is license management: in LSF, the <a href="https://www.ibm.com/docs/en/SSWRJV_10.1.0/lsf_command_ref/lim.8.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">LIM</a> and its external-resource scripts (<a href="https://www.ibm.com/support/knowledgecenter/SSWRJV_10.1.0/best_practices/floating_software_licenses.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">ELIM</a>) are how the scheduler knows which seats are free, including ones it didn't dispatch. Remote build execution needs another mechanism (e.g. plugging into the ELIM). I'm curious how each plays out for hardware flows.
         </p>
 
         <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Why This Is a Strange Default</h2>
