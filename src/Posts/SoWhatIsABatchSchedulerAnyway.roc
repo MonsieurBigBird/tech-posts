@@ -18,7 +18,7 @@ batchContentHtml =
         <div class="flex items-center space-x-2 text-sm text-base-content/60 mb-4">
             <span>November 30, 2026</span>
             <span>•</span>
-            <span>13 min read</span>
+            <span>10 min read</span>
             <span>•</span>
             <span>by Matt Boisvert</span>
             <span>•</span>
@@ -142,102 +142,8 @@ batchContentHtml =
         </p>
         <br>
         <p>
-            Your <a href="https://en.wikipedia.org/wiki/Scheduling_(computing)" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">operating system</a> solves a similar version of this on a single machine. It has more runnable threads than CPU cores, and it doesn't give each
-            kind of thread its own queue and hope for the best. Its scheduler decides which thread runs on which core, for how long, and what gets
-            bumped when something more important shows up, balancing throughput, fairness, and responsiveness. Distributed work needs the same kind of decision-maker. That, more or less, is how I think of a scheduler: it decides which job goes on which machine, in what order, and what happens when
-            there isn't enough to go around.
+            Your <a href="https://en.wikipedia.org/wiki/Scheduling_(computing)" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">operating system</a> solves a similar problem on one machine: more runnable threads than cores, and a scheduler that decides what runs where, for how long, and what gets bumped. Distributed work needs the same kind of decision-maker, with one big difference: moving work is slow. Getting binaries and data onto a machine takes seconds or minutes, not microseconds, and preempting a job often means killing and requeuing it. That, more or less, is how I think of a scheduler: it decides which job goes on which machine, in what order, and what happens when there isn't enough to go around.
         </p>
-
-        <div class="bg-base-200 rounded-lg p-6 my-6">
-<svg viewBox="0 0 640 282" class="w-full h-auto text-base-content" role="img" aria-label="Two panels showing the same structure at two scales: a queue of work, a scheduler, and a set of resources. On the left, runnable threads are scheduled onto CPU cores. On the right, pending jobs are scheduled onto machines. Below each panel are three differences: switching cost, preemption, and the scheduler's view of state.">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.6"/></marker></defs>
-<line x1="320" y1="10" x2="320" y2="272" stroke="currentColor" stroke-opacity="0.15"/>
-<text x="10" y="20" font-size="13" font-weight="600" fill="currentColor">On one machine: the OS scheduler</text>
-<text x="10" y="44" font-size="11" fill="currentColor" fill-opacity="0.7">runnable threads</text>
-<rect x="10" y="50" width="20" height="20" rx="4" fill="#b91c1c"/>
-<rect x="36" y="50" width="20" height="20" rx="4" fill="#1d4ed8"/>
-<rect x="62" y="50" width="20" height="20" rx="4" fill="#0f766e"/>
-<rect x="88" y="50" width="20" height="20" rx="4" fill="#d97706"/>
-<rect x="114" y="50" width="20" height="20" rx="4" fill="#b91c1c"/>
-<rect x="140" y="50" width="20" height="20" rx="4" fill="#0f766e"/>
-<line x1="88" y1="75" x2="88" y2="91" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr)"/>
-<rect x="10" y="92" width="156" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<text x="88" y="112" font-size="12" text-anchor="middle" fill="currentColor">scheduler</text>
-<line x1="88" y1="127" x2="88" y2="139" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr)"/>
-<rect x="10" y="140" width="34" height="34" rx="6" fill="#1d4ed8"/>
-<rect x="50" y="140" width="34" height="34" rx="6" fill="#b91c1c"/>
-<rect x="90" y="140" width="34" height="34" rx="6" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="130" y="140" width="34" height="34" rx="6" fill="#0f766e"/>
-<text x="10" y="192" font-size="11" fill="currentColor" fill-opacity="0.7">CPU cores</text>
-<text x="10" y="220" font-size="12" font-weight="600" fill="currentColor">Switching</text>
-<text x="90" y="220" font-size="12" fill="currentColor">microseconds</text>
-<text x="10" y="242" font-size="12" font-weight="600" fill="currentColor">Preemption</text>
-<text x="90" y="242" font-size="12" fill="currentColor">pause, resume later</text>
-<text x="10" y="264" font-size="12" font-weight="600" fill="currentColor">View</text>
-<text x="90" y="264" font-size="12" fill="currentColor">one machine's state</text>
-<text x="340" y="20" font-size="13" font-weight="600" fill="currentColor">Across a fleet: a distributed scheduler</text>
-<text x="340" y="44" font-size="11" fill="currentColor" fill-opacity="0.7">pending jobs</text>
-<rect x="340" y="50" width="20" height="20" rx="4" fill="#b91c1c"/>
-<rect x="366" y="50" width="20" height="20" rx="4" fill="#1d4ed8"/>
-<rect x="392" y="50" width="20" height="20" rx="4" fill="#0f766e"/>
-<rect x="418" y="50" width="20" height="20" rx="4" fill="#d97706"/>
-<rect x="444" y="50" width="20" height="20" rx="4" fill="#b91c1c"/>
-<rect x="470" y="50" width="20" height="20" rx="4" fill="#0f766e"/>
-<line x1="418" y1="75" x2="418" y2="91" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr)"/>
-<rect x="340" y="92" width="156" height="30" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<text x="418" y="112" font-size="12" text-anchor="middle" fill="currentColor">scheduler</text>
-<line x1="418" y1="127" x2="418" y2="139" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr)"/>
-<rect x="340" y="140" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<rect x="345" y="145" width="11" height="11" rx="2" fill="#b91c1c"/>
-<rect x="358" y="145" width="11" height="11" rx="2" fill="#d97706"/>
-<rect x="345" y="158" width="11" height="11" rx="2" fill="#1d4ed8"/>
-<rect x="358" y="158" width="11" height="11" rx="2" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="380" y="140" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<rect x="385" y="145" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="398" y="145" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="385" y="158" width="11" height="11" rx="2" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="398" y="158" width="11" height="11" rx="2" fill="#b91c1c"/>
-<rect x="420" y="140" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<rect x="425" y="145" width="11" height="11" rx="2" fill="#b91c1c"/>
-<rect x="438" y="145" width="11" height="11" rx="2" fill="#d97706"/>
-<rect x="425" y="158" width="11" height="11" rx="2" fill="#1d4ed8"/>
-<rect x="438" y="158" width="11" height="11" rx="2" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="460" y="140" width="34" height="34" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
-<rect x="465" y="145" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="478" y="145" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="465" y="158" width="11" height="11" rx="2" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="478" y="158" width="11" height="11" rx="2" fill="#b91c1c"/>
-<text x="340" y="192" font-size="11" fill="currentColor" fill-opacity="0.7">machines (cores, memory, GPUs, licenses)</text>
-<text x="340" y="220" font-size="12" font-weight="600" fill="currentColor">Starting</text>
-<text x="420" y="220" font-size="12" fill="currentColor">seconds or more</text>
-<text x="340" y="242" font-size="12" font-weight="600" fill="currentColor">Preemption</text>
-<text x="420" y="242" font-size="12" fill="currentColor">suspend, or kill and requeue</text>
-<text x="340" y="264" font-size="12" font-weight="600" fill="currentColor">View</text>
-<text x="420" y="264" font-size="12" fill="currentColor">polled over a network</text>
-</svg>
-            <p class="text-sm text-base-content/60 mt-4 italic text-center">
-                The same problem at two scales: a queue of work, a scheduler, and a set of resources. What changes is the cost of moving work, preempting it, and coordinating the machines.
-            </p>
-        </div>
-
-        <p>
-            Some things change at fleet scale:
-        </p>
-
-        <div class="bg-base-200 rounded-lg p-5 my-6">
-            <ul class="space-y-3">
-                <li class="flex items-start"><span class="text-primary mr-3 mt-1">•</span><span>
-                    <strong>Moving work is slow.</strong> Starting a job means getting its binaries and data onto a machine, which takes seconds or minutes, not microseconds.
-                </span></li>
-                <li class="flex items-start"><span class="text-primary mr-3 mt-1">•</span><span>
-                    <strong>Preemption is costly.</strong> An OS pauses a thread, but a cluster scheduler often has to kill a bumped job and requeue it (LSF can suspend it, but it still holds its memory).
-                </span></li>
-                <li class="flex items-start"><span class="text-primary mr-3 mt-1">•</span><span>
-                    <strong>Coordination is really expensive.</strong> Instead of workers pulling from a common queue, the scheduler tracks every machine, like an OS tracks its cores but over a network. In LSF, that is the <a href="https://www.ibm.com/docs/en/SSWRJV_10.1.0/lsf_command_ref/lim.8.html" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">LIM</a> daemon on every host.
-                </span></li>
-            </ul>
-        </div>
-
 
         <h2 class="text-2xl font-bold text-primary mt-8 mb-4">What Batch Schedulers Are Built For</h2>
 
@@ -249,108 +155,10 @@ batchContentHtml =
             set of properties and uses <a href="https://en.wikipedia.org/wiki/Slurm_Workload_Manager" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">complex algorithms</a> to maximize job throughput and machine load.
         </p>
 
-        <div class="bg-base-200 rounded-lg p-5 my-6 border-l-4 border-primary">
-            <p class="text-xs text-base-content/50 mb-2 font-mono">Aside</p>
-            <p class="text-base">
-            Thankfully, this setup isn't tied to a particular data center. The fleet can be on-prem or in the cloud:
-            <a href="https://aws.amazon.com/solutions/semiconductor-electronics/electronic-design-automation/" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">EDA workloads run on AWS</a> and other clouds,
-            with the same batch schedulers doing the scheduling and elastic nodes added on demand. AWS's reference architectures for chip design use
-            <a href="https://aws.amazon.com/blogs/industries/eda-scale-with-fsx-for-netapp-ontap-and-ibm-lsf" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">LSF</a> or
-            <a href="https://aws.amazon.com/blogs/hpc/create-a-slurm-cluster-for-semiconductor-design-with-aws-parallelcluster" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">Slurm</a> for exactly this.
-        
-            </p>
-        </div>
-
         <p>
-            You could imagine a data center running LSF or Slurm as a fleet of high-cardinality nodes: a "dark red" node running a job that needs EDA
-            tool licenses and high memory, a "dark blue" node running one that needs GPUs, and so on. If you zoom out, you would see a constantly
-            changing color partitioning, with each job uniquely shaped and sized.
+            Picture a data center running LSF or Slurm: one node runs a job that needs EDA tool licenses and high memory, the next one needs GPUs,
+            and so on. Zoom out and the scheduler is continuously repacking a fleet of uniquely shaped jobs.
         </p>
-
-        <div class="bg-base-200 rounded-lg p-6 my-6">
-<svg viewBox="0 0 640 240" class="w-full h-auto text-base-content" role="img" aria-label="Two snapshots of the same 32-node cluster, with each node colored by the shape of the job it is running. The coloring is different in each snapshot.">
-<text x="20" y="22" font-size="13" font-weight="600" fill="currentColor">10:00</text>
-<rect x="20" y="34" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="54" y="34" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="88" y="34" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="122" y="34" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="156" y="34" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="190" y="34" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="224" y="34" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="258" y="34" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="20" y="68" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="54" y="68" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="88" y="68" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="122" y="68" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="156" y="68" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="190" y="68" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="224" y="68" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="258" y="68" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="20" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="54" y="102" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="88" y="102" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="122" y="102" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="156" y="102" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="190" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="224" y="102" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="258" y="102" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="20" y="136" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="54" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="88" y="136" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="122" y="136" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="156" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="190" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="224" y="136" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="258" y="136" width="28" height="28" rx="5" fill="#0f766e"/>
-<text x="340" y="22" font-size="13" font-weight="600" fill="currentColor">10:05</text>
-<rect x="340" y="34" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="374" y="34" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="408" y="34" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="442" y="34" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="476" y="34" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="510" y="34" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="544" y="34" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="578" y="34" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="340" y="68" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="374" y="68" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="408" y="68" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="442" y="68" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="476" y="68" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="510" y="68" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="544" y="68" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="578" y="68" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="340" y="102" width="28" height="28" rx="5" fill="#0f766e"/>
-<rect x="374" y="102" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="408" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="442" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="476" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="510" y="102" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="544" y="102" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="578" y="102" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<rect x="340" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="374" y="136" width="28" height="28" rx="5" fill="#d97706"/>
-<rect x="408" y="136" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="442" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="476" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="510" y="136" width="28" height="28" rx="5" fill="#1d4ed8"/>
-<rect x="544" y="136" width="28" height="28" rx="5" fill="#b91c1c"/>
-<rect x="578" y="136" width="28" height="28" rx="5" fill="#9ca3af" fill-opacity="0.35"/>
-<text x="303" y="104" font-size="20" fill="currentColor" text-anchor="middle" opacity="0.6">→</text>
-<rect x="20" y="179" width="14" height="14" rx="3" fill="#b91c1c"/>
-<text x="42" y="190" font-size="12" fill="currentColor">3 EDA tool licenses + high memory</text>
-<rect x="262" y="179" width="14" height="14" rx="3" fill="#1d4ed8"/>
-<text x="284" y="190" font-size="12" fill="currentColor">10 GPUs + high memory</text>
-<rect x="452" y="179" width="14" height="14" rx="3" fill="#0f766e"/>
-<text x="474" y="190" font-size="12" fill="currentColor">64-core simulation</text>
-<rect x="20" y="203" width="14" height="14" rx="3" fill="#d97706"/>
-<text x="42" y="214" font-size="12" fill="currentColor">small / short job</text>
-<rect x="250" y="203" width="14" height="14" rx="3" fill="#9ca3af" fill-opacity="0.35"/>
-<text x="272" y="214" font-size="12" fill="currentColor">idle</text>
-</svg>
-            <p class="text-sm text-base-content/60 mt-4 italic text-center">
-                The same 32-node cluster, five minutes apart. Each square is a node, colored by the shape of the job it is running. The scheduler is continuously repacking a fleet of uniquely shaped jobs.
-            </p>
-        </div>
 
         <p>
             This is perfect if you:
@@ -395,50 +203,6 @@ batchContentHtml =
             warns that a longer backfill look-ahead means more overhead and less responsiveness.
         </p>
 
-        <div class="bg-base-200 rounded-lg p-6 my-6">
-<svg viewBox="0 0 640 250" class="w-full h-auto text-base-content" role="img" aria-label="One scheduling pass, simplified. Pending jobs wait in several queues with different priorities. The scheduler orders them by queue priority and fair-share, matches cores, memory and licenses to hosts, reserves slots and backfills, and looks for lower-priority jobs to preempt, then dispatches jobs to hosts. The pass repeats every scheduling interval. Labels note that LSF has a scheduling interval setting for how often the pass runs, and Slurm has a backfill look-ahead for how far down the queue it looks.">
-<defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.6"/></marker></defs>
-<text x="10" y="16" font-size="11" fill="currentColor" fill-opacity="0.7">pending jobs, by queue</text>
-<rect x="10" y="26" width="130" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="18" y="45" font-size="11" fill="currentColor">priority</text>
-<rect x="76" y="34" width="14" height="14" rx="3" fill="#b91c1c"/>
-<rect x="95" y="34" width="14" height="14" rx="3" fill="#1d4ed8"/>
-<rect x="10" y="62" width="130" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="18" y="81" font-size="11" fill="currentColor">normal</text>
-<rect x="76" y="70" width="14" height="14" rx="3" fill="#0f766e"/>
-<rect x="95" y="70" width="14" height="14" rx="3" fill="#d97706"/>
-<rect x="114" y="70" width="14" height="14" rx="3" fill="#0f766e"/>
-<rect x="10" y="98" width="130" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="18" y="117" font-size="11" fill="currentColor">night</text>
-<rect x="76" y="106" width="14" height="14" rx="3" fill="#1d4ed8"/>
-<rect x="95" y="106" width="14" height="14" rx="3" fill="#b91c1c"/>
-<rect x="114" y="106" width="14" height="14" rx="3" fill="#d97706"/>
-<rect x="10" y="134" width="130" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="18" y="153" font-size="11" fill="currentColor">idle</text>
-<rect x="76" y="142" width="14" height="14" rx="3" fill="#d97706"/>
-<rect x="95" y="142" width="14" height="14" rx="3" fill="#0f766e"/>
-<line x1="142" y1="98" x2="186" y2="98" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr7)"/>
-<rect x="190" y="10" width="290" height="172" rx="8" fill="#475569" fill-opacity="0.12" stroke="#475569" stroke-width="2"/>
-<text x="335" y="30" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">one scheduling pass</text>
-<rect x="206" y="42" width="258" height="28" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="218" y="60" font-size="11" fill="currentColor">1. order by queue priority, fair-share</text>
-<rect x="206" y="76" width="258" height="28" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="218" y="94" font-size="11" fill="currentColor">2. match cores, memory, licenses</text>
-<rect x="206" y="110" width="258" height="28" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="218" y="128" font-size="11" fill="currentColor">3. reserve slots and backfill</text>
-<rect x="206" y="144" width="258" height="28" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-<text x="218" y="162" font-size="11" fill="currentColor">4. find lower-priority jobs to preempt</text>
-<line x1="482" y1="96" x2="508" y2="96" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr7)"/>
-<rect x="510" y="76" width="120" height="40" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
-<text x="570" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">dispatch to hosts</text>
-<path d="M570 118 L570 204 L335 204 L335 186" fill="none" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#arr7)"/>
-<text x="190" y="224" font-size="11" fill="currentColor">scheduling interval (LSF): how often the pass runs</text>
-<text x="190" y="240" font-size="11" fill="currentColor">backfill look-ahead (Slurm): how far down the queue it looks</text>
-</svg>
-            <p class="text-sm text-base-content/60 mt-4 italic text-center">
-                One scheduling pass, simplified. Each queue, requirement, reservation, and preemption rule is another thing to check, and the pass repeats on every scheduling interval.
-            </p>
-        </div>
 
         <br>
         <p>
@@ -454,13 +218,6 @@ batchContentHtml =
             schedulers deal with, but the tradeoff has the same shape: the richer the scheduling model, the more each job pays in waiting time.
         </p>
 
-        <br>
-        <p>
-            This isn't unique to batch schedulers. Kubernetes places a pod by filtering out the nodes that can't run it, then ranking the rest and
-            picking the best. Ranking every node gets slow in a big cluster, so by default the scheduler
-            <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/scheduler-perf-tuning/" target="_blank" class="text-primary hover:text-primary-focus underline decoration-2 underline-offset-2 transition-colors">stops once it has found enough candidates</a>:
-            half the nodes in a 100-node cluster, 10% at 5,000. Newer versions also reuse results for pods with equivalent constraints. Both shortcuts trade placement quality for speed, settling for a good-enough answer.
-        </p>
         <br>
 
         <!-- TODO: put a number on "X" if you can: measured time-to-start per stage on your LSF cluster, or time-to-start vs number of queues / distinct
@@ -815,17 +572,9 @@ bsub -J merge_cov -g /regress/$COMMIT -q merge \\
         <h2 class="text-2xl font-bold text-primary mt-8 mb-4">Why This Is a Strange Default</h2>
 
         <p>
-            This is why I sort of see "batch schedulers are the default for hardware and scientific computing" as a bit of a strange paradigm.
-        </p>
-        <br>
-        <p>
-            I think they are a beneficial abstraction for the big jobs. But most developers making changes, doing builds, and running tests are
-            spending the majority of their time trying to actively iterate.
-        </p>
-        <br>
-        <p>
-            Low latency really is important, and if batch computing is your default for all jobs, you will have to push the batch scheduling
-            platform to its limit of how it can partition machine quota. It is no longer 1992, so we can afford to stop trying to squeeze the mainframe for slots!
+            Batch schedulers are a beneficial abstraction for the big jobs. But most developers spend their time iterating, where low latency matters,
+            and if batch is your default for everything, you end up pushing the scheduler to its limit just to partition machine quota.
+            It is no longer 1992, so we can afford to stop trying to squeeze the mainframe for slots!
         </p>
 
     </article>
